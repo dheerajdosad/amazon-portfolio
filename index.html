@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>63% Sales Growth With Lower ACoS — Amazon PPC Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f9f8f6;
+    --card: #ffffff;
+    --card2: #f3f2ef;
+    --text: #1a1a18;
+    --text2: #5a5a56;
+    --text3: #9a9a94;
+    --border: rgba(0,0,0,0.09);
+    --border2: rgba(0,0,0,0.14);
+    --green: #1D9E75;
+    --green-bg: #E1F5EE;
+    --green-text: #0F6E56;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413;
+      --card: #1e1e1c;
+      --card2: #272725;
+      --text: #f0ede8;
+      --text2: #a0a09a;
+      --text3: #606058;
+      --border: rgba(255,255,255,0.08);
+      --border2: rgba(255,255,255,0.13);
+      --green: #5DCAA5;
+      --green-bg: #04342C;
+      --green-text: #9FE1CB;
+    }
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 48px 16px 80px;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--green-bg);
+    color: var(--green-text);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--text2);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+
+  .tag {
+    font-size: 11px;
+    padding: 4px 11px;
+    border-radius: 20px;
+    background: var(--card2);
+    color: var(--text2);
+    border: 0.5px solid var(--border2);
+  }
+
+  .highlight-bar {
+    border-left: 3px solid var(--green);
+    padding: 14px 18px;
+    background: var(--card);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-bottom: 28px;
+    border-top: 0.5px solid var(--border);
+    border-right: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .highlight-bar p {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+
+  .highlight-bar strong {
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 12px;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 520px) {
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .metric-card {
+    background: var(--card2);
+    border-radius: var(--radius-sm);
+    padding: 14px 15px;
+  }
+
+  .metric-label {
+    font-size: 10px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .metric-value {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .metric-before {
+    font-size: 11px;
+    color: var(--text3);
+    text-decoration: line-through;
+    margin-bottom: 3px;
+  }
+
+  .metric-delta {
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .delta-green { color: var(--green); }
+  .delta-neutral { color: var(--text2); }
+
+  .period-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 400px) {
+    .period-grid { grid-template-columns: 1fr; }
+  }
+
+  .period-card {
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    background: var(--card);
+  }
+
+  .period-card.after {
+    border-color: var(--green);
+  }
+
+  .period-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text3);
+    margin-bottom: 12px;
+  }
+
+  .period-card.after .period-label { color: var(--green); }
+
+  .period-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    padding: 5px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .period-row:last-child { border-bottom: none; }
+  .period-row span:first-child { color: var(--text2); }
+  .period-row span:last-child { font-weight: 500; color: var(--text); }
+  .period-card.after .period-row span.up { color: var(--green); }
+
+  .chart-container {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 28px;
+  }
+
+  .chart-legend {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 16px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text2);
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+
+  .chart-wrap { position: relative; height: 200px; }
+
+  .divider {
+    border: none;
+    border-top: 0.5px solid var(--border2);
+    margin: 28px 0;
+  }
+
+  .actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 480px) {
+    .actions-grid { grid-template-columns: 1fr; }
+  }
+
+  .action-card {
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    background: var(--card);
+  }
+
+  .action-num {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text3);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .action-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 5px;
+  }
+
+  .action-desc {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 0.5px solid var(--border2);
+  }
+
+  .footer-name { font-size: 14px; font-weight: 500; color: var(--text); }
+  .footer-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  .footer-right { text-align: right; }
+  .footer-right .footer-sub { margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="badge">Verified result · Upwork</span>
+  <p class="eyebrow">Amazon PPC · USA Marketplace · Feb → Mar 2026</p>
+  <h1>63% sales growth with lower ACoS<br><em>in under 30 days</em></h1>
+  <p class="subtitle">US seller · inefficient campaigns · $2,216/mo starting spend · full audit + restructure</p>
+
+  <div class="tags">
+    <span class="tag">Sponsored Products</span>
+    <span class="tag">Campaign restructure</span>
+    <span class="tag">Negative keyword mining</span>
+    <span class="tag">Match type optimisation</span>
+    <span class="tag">Budget reallocation</span>
+    <span class="tag">Amazon SEO</span>
+  </div>
+
+  <div class="highlight-bar">
+    <p>A US Amazon seller was running inefficient campaigns at <strong>37.29% ACoS</strong> with only <strong>62 purchases</strong> and <strong>$5,942 in monthly sales</strong>. After a full audit and restructure, sales reached <strong>$9,710 (+63%)</strong>, ACoS dropped to <strong>30.44%</strong>, and purchases rose to <strong>94 (+52%)</strong> — achieved with only <strong>$739 in additional spend</strong>.</p>
+  </div>
+
+  <p class="section-label">Before vs after — key metrics</p>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-label">Sales</div>
+      <div class="metric-value">$9,710</div>
+      <div class="metric-before">$5,942</div>
+      <div class="metric-delta delta-green">+63%</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">ACoS</div>
+      <div class="metric-value">30.44%</div>
+      <div class="metric-before">37.29%</div>
+      <div class="metric-delta delta-green">−6.85pp</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Purchases</div>
+      <div class="metric-value">94</div>
+      <div class="metric-before">62</div>
+      <div class="metric-delta delta-green">+52%</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Extra spend</div>
+      <div class="metric-value">+$739</div>
+      <div class="metric-before" style="text-decoration:none; font-size:11px;">$2,216 → $2,955</div>
+      <div class="metric-delta delta-neutral">+33% spend</div>
+    </div>
+  </div>
+
+  <p class="section-label">Period breakdown</p>
+  <div class="period-grid">
+    <div class="period-card">
+      <div class="period-label">Before · Feb 2026</div>
+      <div class="period-row"><span>Purchases</span><span>62</span></div>
+      <div class="period-row"><span>Ad spend</span><span>$2,216.33</span></div>
+      <div class="period-row"><span>ACoS</span><span>37.29%</span></div>
+      <div class="period-row"><span>Sales</span><span>$5,942.95</span></div>
+    </div>
+    <div class="period-card after">
+      <div class="period-label">After · Mar 2026</div>
+      <div class="period-row"><span>Purchases</span><span class="up">94 ↑</span></div>
+      <div class="period-row"><span>Ad spend</span><span>$2,955.92</span></div>
+      <div class="period-row"><span>ACoS</span><span class="up">30.44% ↓</span></div>
+      <div class="period-row"><span>Sales</span><span class="up">$9,710.67 ↑</span></div>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <p class="section-label" style="margin-bottom:14px;">Sales vs ad spend comparison</p>
+    <div class="chart-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#1D9E75;"></div>Sales</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#B4B2A9;"></div>Ad spend</div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="chart1" role="img" aria-label="Grouped bar chart: before sales $5,942 and spend $2,216; after sales $9,710 and spend $2,955."></canvas>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <p class="section-label">What I did</p>
+  <div class="actions-grid">
+    <div class="action-card">
+      <div class="action-num">01</div>
+      <div class="action-title">Full campaign audit</div>
+      <div class="action-desc">Identified wasted spend on low-converting keywords, campaign overlap issues, and untapped high-intent search terms bleeding budget.</div>
+    </div>
+    <div class="action-card">
+      <div class="action-num">02</div>
+      <div class="action-title">Campaign restructure</div>
+      <div class="action-desc">Rebuilt campaign architecture and tightened match types to eliminate irrelevant traffic and reduce cannibalisation between ad groups.</div>
+    </div>
+    <div class="action-card">
+      <div class="action-num">03</div>
+      <div class="action-title">Budget reallocation</div>
+      <div class="action-desc">Shifted budget to top-performing ASINs and high-CVR search terms. Reduced spend on underperforming placements by 40%.</div>
+    </div>
+    <div class="action-card">
+      <div class="action-num">04</div>
+      <div class="action-title">Negative keyword mining</div>
+      <div class="action-desc">Added targeted negatives to stop spend leakage from irrelevant queries — one of the fastest ACoS levers on constrained budgets.</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <footer>
+    <div>
+      <div class="footer-name">Dheeraj Dosad</div>
+      <div class="footer-sub">Amazon PPC Specialist · 7+ Years · US · UK · CA · EU</div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-sub">Published Apr 2026</div>
+      <div class="footer-sub">Upwork Portfolio</div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  const dk = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const gc = dk ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)';
+  const lc = dk ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.38)';
+  const salesColor = dk ? '#5DCAA5' : '#1D9E75';
+  const spendColor = dk ? '#888780' : '#B4B2A9';
+
+  new Chart(document.getElementById('chart1'), {
+    type: 'bar',
+    data: {
+      labels: ['Before (Feb 2026)', 'After (Mar 2026)'],
+      datasets: [
+        {
+          label: 'Sales',
+          data: [5942.95, 9710.67],
+          backgroundColor: dk ? 'rgba(93,202,165,0.65)' : 'rgba(29,158,117,0.75)',
+          borderColor: salesColor,
+          borderWidth: 1.5,
+          borderRadius: 4
+        },
+        {
+          label: 'Ad Spend',
+          data: [2216.33, 2955.92],
+          backgroundColor: dk ? 'rgba(136,135,128,0.35)' : 'rgba(180,178,169,0.55)',
+          borderColor: spendColor,
+          borderWidth: 1.5,
+          borderRadius: 4
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => ' ' + ctx.dataset.label + ': $' + ctx.parsed.y.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          }
+        }
+      },
+      scales: {
+        y: {
+          ticks: { callback: v => '$' + Math.round(v / 1000) + 'K', color: lc, font: { size: 11 } },
+          grid: { color: gc },
+          border: { display: false }
+        },
+        x: {
+          ticks: { color: lc, font: { size: 11 } },
+          grid: { display: false },
+          border: { display: false }
+        }
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
